@@ -50,3 +50,4 @@ updates:
     labels: ["dependencias", "ci"]
     commit-message:
       prefix: "deps"
+# revisión
