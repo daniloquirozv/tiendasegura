@@ -1,0 +1,6 @@
+### 10/11 admin como cliente y como admin
+cliente /admin/usuarios -> HTTP 403
+admin ve (sin hashes):
+<li>1 | admin | admin@tiendasegura.cl | admin</li><li>2 | jperez | jperez@correo.cl | cliente</li><li>3 | mgonzalez | mgonzalez@correo.cl | cliente</li>
+API key:
+{"ambiente":"desarrollo","configurada":false}

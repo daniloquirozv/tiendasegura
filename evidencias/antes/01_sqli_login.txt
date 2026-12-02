@@ -1,0 +1,13 @@
+### 1 SQLi login bypass
+HTTP/1.1 302 FOUND
+Server: Werkzeug/2.3.7 Python/3.13.18
+Date: Wed, 02 Dec 2026 16:32:54 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 205
+Location: /perfil/1
+Set-Cookie: recordar_usuario=admin; Path=/
+Vary: Cookie
+Set-Cookie: session=eyJpZCI6MSwicm9sIjoiYWRtaW4iLCJ1c3VhcmlvIjoiYWRtaW4ifQ.axBINg.y6YeeIuehNn4eBUqRmhptrkQAPg; Path=/
+Connection: close
+
+<!doctype html>

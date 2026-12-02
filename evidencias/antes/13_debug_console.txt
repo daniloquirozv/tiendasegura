@@ -1,0 +1,2 @@
+### 13 Debugger Werkzeug accesible (consola)
+GET /console -> HTTP 200

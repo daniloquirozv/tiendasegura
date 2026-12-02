@@ -1,0 +1,8 @@
+tiendasegura_login_exitoso_total 0.0
+tiendasegura_login_exitoso_created 1.7962293330412443e+09
+tiendasegura_login_fallido_total 1.0
+tiendasegura_login_fallido_created 1.7962293330412514e+09
+tiendasegura_eventos_seguridad_total{tipo="login_fallido"} 1.0
+tiendasegura_eventos_seguridad_total{tipo="acceso_sin_login"} 3.0
+tiendasegura_eventos_seguridad_created{tipo="login_fallido"} 1.7962293358860574e+09
+tiendasegura_eventos_seguridad_created{tipo="acceso_sin_login"} 1.7962293359187908e+09

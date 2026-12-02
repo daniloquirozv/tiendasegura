@@ -1,0 +1,2 @@
+### 4 XSS almacenado /comentarios
+<li><b>atacante</b>: &lt;img src=x onerror=alert(1)&gt;</li>

@@ -1,0 +1,2 @@
+### 3 XSS reflejado
+10:        <p>Resultados para: &lt;script&gt;alert(1)&lt;/script&gt;</p><ul></ul>

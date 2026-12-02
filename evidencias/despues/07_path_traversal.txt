@@ -1,0 +1,6 @@
+### 7 Path traversal
+HTTP 400
+factura propia:
+Factura N° 1002 - TiendaSegura
+factura ajena:
+HTTP 403

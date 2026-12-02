@@ -1,0 +1,43 @@
+# Reglas de detección de incidentes de seguridad (se ven en http://localhost:9090/alerts)
+groups:
+  - name: seguridad-tiendasegura
+    rules:
+      - alert: PosibleFuerzaBruta
+        expr: increase(tiendasegura_login_fallido_total[1m]) > 3
+        for: 0m
+        labels: {severity: alta}
+        annotations:
+          resumen: "Más de 3 logins fallidos en 1 minuto (posible fuerza bruta)"
+          respuesta: "Revisar IP origen en logs (EVENTO_SEGURIDAD), bloquear la IP y rotar credenciales afectadas."
+
+      - alert: ErroresServidorAnormales
+        expr: sum(increase(flask_http_request_total{status=~"5.."}[1m])) > 3
+        for: 0m
+        labels: {severity: alta}
+        annotations:
+          resumen: "Aumento de errores 5xx (posible explotación o fallo)"
+          respuesta: "Revisar logs del contenedor por el código de seguimiento y la ruta afectada."
+
+      - alert: SondeoDeRutasProtegidas
+        expr: sum(increase(flask_http_request_total{status=~"401|403|404"}[1m])) > 15
+        for: 0m
+        labels: {severity: media}
+        annotations:
+          resumen: "Muchas respuestas 401/403/404 en 1 minuto (escaneo o enumeración)"
+          respuesta: "Identificar la IP en los logs y evaluar bloqueo en el firewall o WAF."
+
+      - alert: EntradasMaliciosasBloqueadas
+        expr: sum(increase(tiendasegura_eventos_seguridad_total{tipo=~"entrada_bloqueada|csrf_invalido"}[2m])) > 2
+        for: 0m
+        labels: {severity: media}
+        annotations:
+          resumen: "La app bloqueó entradas maliciosas (inyección, traversal, SSRF o CSRF)"
+          respuesta: "Revisar eventos EVENTO_SEGURIDAD con tipo=entrada_bloqueada y la IP origen."
+
+      - alert: AplicacionCaida
+        expr: up{job="tiendasegura"} == 0
+        for: 30s
+        labels: {severity: critica}
+        annotations:
+          resumen: "TiendaSegura no responde"
+          respuesta: "Revisar 'docker logs tiendasegura' y reiniciar el servicio."

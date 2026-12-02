@@ -1,0 +1,2 @@
+### 2 SQLi UNION /buscar
+        <p>Resultados para: zzz&#39; UNION SELECT usuario, password FROM usuarios --</p><ul></ul>

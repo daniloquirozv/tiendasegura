@@ -1,0 +1,53 @@
+# Aplicación + monitorización (Prometheus y Grafana).
+#   APP_VERSION=corregida|vulnerable  (por defecto: corregida)
+#   docker compose up -d --build
+name: tiendasegura
+
+services:
+  app:
+    build:
+      context: .
+      target: runtime
+      args:
+        APP_VERSION: ${APP_VERSION:-corregida}
+    image: tiendasegura:${APP_VERSION:-corregida}
+    container_name: tiendasegura
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      AMBIENTE: laboratorio
+    ports:
+      - "5000:5000"
+    networks: [tienda-net]
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+  prometheus:
+    build: ./monitoring/prometheus
+    image: tiendasegura-prometheus:local
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    networks: [tienda-net]
+    depends_on: [app]
+    restart: unless-stopped
+
+  grafana:
+    build: ./monitoring/grafana
+    image: tiendasegura-grafana:local
+    container_name: grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-Cambia-Esta-Clave-Grafana-2026}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "3000:3000"
+    networks: [tienda-net]
+    depends_on: [prometheus]
+    restart: unless-stopped
+
+networks:
+  tienda-net:
+    name: tienda-net

@@ -1,0 +1,6 @@
+### 9 SSRF /vista-previa -> API interna con clave
+<p>Código 200</p><pre>{
+  "ambiente": "produccion",
+  "api_key": "sk_live_51HxDuocFakeKey9f8e7d6c5b4a3"
+}
+</pre>

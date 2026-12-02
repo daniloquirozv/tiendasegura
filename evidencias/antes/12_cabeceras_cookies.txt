@@ -1,0 +1,5 @@
+### 12 Cabeceras / cookies
+HTTP/1.1 302 FOUND
+Server: Werkzeug/2.3.7 Python/3.13.18
+Set-Cookie: recordar_usuario=jperez; Path=/
+Set-Cookie: session=eyJpZCI6Miwicm9sIjoiY2xpZW50ZSIsInVzdWFyaW8iOiJqcGVyZXoifQ.axBINw.nzdy4kIbJtETpyVTuaJJZQKpdmA; Path=/

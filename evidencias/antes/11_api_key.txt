@@ -1,0 +1,5 @@
+### 11 Secreto expuesto /api/pagos/config
+{
+  "ambiente": "produccion",
+  "api_key": "sk_live_51HxDuocFakeKey9f8e7d6c5b4a3"
+}

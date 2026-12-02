@@ -1,0 +1,2 @@
+### 10 Control de acceso roto /admin/usuarios?rol=admin
+<li>{'id': 1, 'usuario': 'admin', 'password': '0192023a7bbd73250516f069df18b500', 'email': 'admin@tiendasegura.cl', 'rol': 'admin'}</li><li>{'id': 2, 'usuario': 'jperez', 'password': 'e10adc3949ba59abbe56e057f20f883e', 'email': 'jperez@correo.cl', 'rol': 'cliente'}</li><li>{'id': 3, 'usuario': 'mgonzalez', 'password': '5f4dcc3b5aa765d61d8327deb882cf99', 'email': 'mgonzalez@correo.cl', 'rol': 'cliente'}</li>

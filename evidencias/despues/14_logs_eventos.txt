@@ -1,0 +1,4 @@
+2026-12-02 13:35:35,886 WARNING EVENTO_SEGURIDAD tipo=login_fallido ip=127.0.0.1 req=595d6618e1ae ruta=/login usuario=admin' --
+2026-12-02 13:35:35,918 WARNING EVENTO_SEGURIDAD tipo=acceso_sin_login ip=127.0.0.1 req=7a2c6f6971ab ruta=/perfil/1 
+2026-12-02 13:35:35,926 WARNING EVENTO_SEGURIDAD tipo=acceso_sin_login ip=127.0.0.1 req=3bd938df3db3 ruta=/admin/usuarios 
+2026-12-02 13:35:35,932 WARNING EVENTO_SEGURIDAD tipo=acceso_sin_login ip=127.0.0.1 req=22cc9bac8e95 ruta=/api/pagos/config 

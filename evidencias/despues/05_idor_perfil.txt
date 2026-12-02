@@ -1,0 +1,4 @@
+### 5 IDOR: jperez pide /perfil/1 (admin)
+HTTP 403
+perfil propio (tarjeta enmascarada):
+Tarjeta: **** **** **** 0004

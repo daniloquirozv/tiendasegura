@@ -1,0 +1,5 @@
+### 6 Inyección de comandos /diagnostico
+<pre>/bin/sh: 1: ping: not found
+INYECCION_OK
+root
+</pre>

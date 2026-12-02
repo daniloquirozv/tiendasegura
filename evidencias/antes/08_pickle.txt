@@ -1,0 +1,2 @@
+### 8 Deserialización insegura pickle (payload inocuo: ejecuta os.getcwd)
+Preferencias importadas: /home/claude/tiendasegura</p>
