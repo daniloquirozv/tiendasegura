@@ -1,7 +1,7 @@
 # Dependabot: revisa dependencias y abre Pull Requests con actualizaciones.
 # Corre en GitHub (no dentro de Jenkins). ActÃ­valo en: Settings > Security > Advanced Security
 # (Dependabot alerts, Dependabot security updates y Dependabot version updates).
-version: latest
+version: 2
 updates:
   # Dependencias de Python (requirements.txt)
   - package-ecosystem: "pip"
