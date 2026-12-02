@@ -1,5 +1,5 @@
 # Dependabot: revisa dependencias y abre Pull Requests con actualizaciones.
-# Corre en GitHub (no dentro de Jenkins). Actívalo en: Settings > Security > Advanced Security
+# Corre en GitHub (no dentro de Jenkins). ActÃ­valo en: Settings > Security > Advanced Security
 # (Dependabot alerts, Dependabot security updates y Dependabot version updates).
 version: 2
 updates:
@@ -14,7 +14,7 @@ updates:
     commit-message:
       prefix: "deps"
     groups:
-      python-deps:           # un único PR con todas las actualizaciones, más fácil de verificar
+      python-deps:           # un Ãºnico PR con todas las actualizaciones, mÃ¡s fÃ¡cil de verificar
         patterns: ["*"]
 
   # Imagen base del Dockerfile
@@ -26,7 +26,7 @@ updates:
     commit-message:
       prefix: "deps"
 
-  # Imágenes de Prometheus y Grafana
+  # ImÃ¡genes de Prometheus y Grafana
   - package-ecosystem: "docker"
     directory: "/monitoring/prometheus"
     schedule:
@@ -50,4 +50,4 @@ updates:
     labels: ["dependencias", "ci"]
     commit-message:
       prefix: "deps"
-# revisi�n
+# revisión
