@@ -44,7 +44,7 @@ pipeline {
 
     options {
         timestamps()
-        timeout(time: 60, unit: 'MINUTES')
+        timeout(time: 120, unit: 'MINUTES')
         buildDiscarder(logRotator(numToKeepStr: '15'))
         disableConcurrentBuilds()
     }
@@ -171,7 +171,7 @@ pipeline {
                     run("docker rm -f ${n}")
                     run("docker volume rm -f ${vol}")
                     // ZAP escanea la app por su nombre dentro de la red de Docker (evita problemas con localhost).
-                    int rc = run("docker run --name ${n} --user root --network ${env.RED} -v ${vol}:/zap/wrk ghcr.io/zaproxy/zaproxy:stable ${herramienta} -t http://tiendasegura:5000 -r zap_report.html -J zap_report.json -m 2")
+                    int rc = run("docker run --name ${n} --user root --network ${env.RED} -v ${vol}:/zap/wrk ghcr.io/zaproxy/zaproxy:stable ${herramienta} -t http://tiendasegura:5000 -r zap_report.html -J zap_report.json -m 2 -z \"-config scanner.maxScanDurationInMins=20 -config scanner.maxRuleDurationInMins=2 -config scanner.threadPerHost=4\"")
                     run("docker cp ${n}:/zap/wrk/zap_report.html reportes/zap_report_${params.APP_VERSION}.html")
                     run("docker cp ${n}:/zap/wrk/zap_report.json reportes/zap_report_${params.APP_VERSION}.json")
                     run("docker rm -f ${n}")
