@@ -2,7 +2,7 @@
 # Imagen única para ambas versiones de la app:
 #   docker build --build-arg APP_VERSION=corregida  -t tiendasegura:corregida  .
 #   docker build --build-arg APP_VERSION=vulnerable -t tiendasegura:vulnerable .
-FROM python:3.13-slim AS base
+FROM python:3.15-slim AS base
 
 ARG APP_VERSION=corregida
 ENV APP_VERSION=${APP_VERSION} \
